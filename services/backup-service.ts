@@ -45,7 +45,7 @@ function base64ToArrayBuffer(base64: string): ArrayBuffer {
 }
 
 export const BackupService = {
-  async generateKeyFromPassword(password: string, salt: Uint8Array): Promise<CryptoKey> {
+  async generateKeyFromPassword(password: string, salt: ArrayBuffer): Promise<CryptoKey> {
     const enc = new TextEncoder()
     const keyMaterial = await window.crypto.subtle.importKey(
       "raw",
@@ -69,41 +69,118 @@ export const BackupService = {
   },
 
   async encryptData(data: any, password: string): Promise<{ encrypted: string; salt: string; iv: string }> {
-    const salt = window.crypto.getRandomValues(new Uint8Array(16))
-    const iv = window.crypto.getRandomValues(new Uint8Array(12))
-    const key = await BackupService.generateKeyFromPassword(password, salt)
+    const saltBuffer = window.crypto.getRandomValues(new Uint8Array(16)).buffer as ArrayBuffer
+    const ivBuffer = window.crypto.getRandomValues(new Uint8Array(12)).buffer as ArrayBuffer
+    const key = await BackupService.generateKeyFromPassword(password, saltBuffer)
     
     const enc = new TextEncoder()
     const encodedData = enc.encode(JSON.stringify(data))
     
     const encryptedContent = await window.crypto.subtle.encrypt(
-      { name: "AES-GCM", iv },
+      { name: "AES-GCM", iv: new Uint8Array(ivBuffer) },
       key,
       encodedData
     )
 
     return {
       encrypted: arrayBufferToBase64(encryptedContent),
-      salt: arrayBufferToBase64(salt),
-      iv: arrayBufferToBase64(iv)
+      salt: arrayBufferToBase64(saltBuffer),
+      iv: arrayBufferToBase64(ivBuffer)
     }
   },
 
   async decryptData(encrypted: string, salt: string, iv: string, password: string): Promise<any> {
-    const s = new Uint8Array(base64ToArrayBuffer(salt))
-    const i = new Uint8Array(base64ToArrayBuffer(iv))
+    const s = base64ToArrayBuffer(salt)
+    const i = base64ToArrayBuffer(iv)
     const e = base64ToArrayBuffer(encrypted)
     
     const key = await BackupService.generateKeyFromPassword(password, s)
     
     const decryptedContent = await window.crypto.subtle.decrypt(
-      { name: "AES-GCM", iv: i },
+      { name: "AES-GCM", iv: new Uint8Array(i) },
       key,
       e
     )
     
     const dec = new TextDecoder()
     return JSON.parse(dec.decode(decryptedContent))
+  },
+
+  async exportToFile(password: string): Promise<void> {
+    // Collect all data from localStorage
+    const keys = Object.keys(localStorage)
+    const rawData: Record<string, any> = {}
+    keys.forEach(k => {
+      if (!k.startsWith("sb-") && k !== "backup_auto_config" && k !== "backup_auto_key") {
+        const val = localStorage.getItem(k)
+        try {
+          rawData[k] = JSON.parse(val || "null")
+        } catch {
+          rawData[k] = val
+        }
+      }
+    })
+
+    const { encrypted, salt, iv } = await BackupService.encryptData(rawData, password)
+    
+    // Create JSON file
+    const backupData = {
+      version: "2.0",
+      encrypted,
+      salt,
+      iv,
+      createdAt: new Date().toISOString()
+    }
+    
+    const blob = new Blob([JSON.stringify(backupData, null, 2)], { type: "application/json" })
+    const url = URL.createObjectURL(blob)
+    const a = document.createElement("a")
+    a.href = url
+    a.download = `granja-bolso-backup-${new Date().toISOString().split("T")[0]}.json`
+    document.body.appendChild(a)
+    a.click()
+    document.body.removeChild(a)
+    URL.revokeObjectURL(url)
+  },
+
+  async importFromFile(file: File, password: string): Promise<void> {
+    return new Promise((resolve, reject) => {
+      const reader = new FileReader()
+      reader.onload = async (e) => {
+        try {
+          const content = e.target?.result as string
+          const backupData = JSON.parse(content)
+          
+          if (!backupData.encrypted || !backupData.salt || !backupData.iv) {
+            throw new Error("Arquivo de backup inválido")
+          }
+          
+          const restoredData = await BackupService.decryptData(
+            backupData.encrypted,
+            backupData.salt,
+            backupData.iv,
+            password
+          )
+          
+          // Apply data to localStorage
+          Object.keys(restoredData).forEach(k => {
+            const val = restoredData[k]
+            if (typeof val === "object") {
+              localStorage.setItem(k, JSON.stringify(val))
+            } else {
+              localStorage.setItem(k, String(val))
+            }
+          })
+          
+          resolve()
+          window.location.reload()
+        } catch (err) {
+          reject(err)
+        }
+      }
+      reader.onerror = () => reject(new Error("Erro ao ler arquivo"))
+      reader.readAsText(file)
+    })
   },
 
   async listBackups(): Promise<BackupMetadata[]> {

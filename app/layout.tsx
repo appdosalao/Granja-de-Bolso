@@ -10,6 +10,7 @@ import { TipsProvider } from "@/contexts/tips-context"
 import { PwaProvider } from "@/contexts/pwa-context"
 import { PwaInstallPrompt } from "@/components/pwa-install-prompt"
 import { SyncProvider } from "@/components/sync-provider"
+import { I18nProvider } from "@/lib/i18n"
 
 const inter = Inter({ subsets: ["latin"] })
 
@@ -45,19 +46,21 @@ export default function RootLayout({
     <html lang="pt-BR" className="light" style={{ colorScheme: "light" }} suppressHydrationWarning>
       <body className={inter.className}>
         <ThemeProvider attribute="class" defaultTheme="light" enableSystem={false}>
-          <PwaProvider>
-            <ConfigProvider>
-              <SyncProvider>
-                <SubscriptionProvider>
-                  <TipsProvider>
-                    {children}
-                    <Toaster />
-                    <PwaInstallPrompt />
-                  </TipsProvider>
-                </SubscriptionProvider>
-              </SyncProvider>
-            </ConfigProvider>
-          </PwaProvider>
+          <I18nProvider>
+            <PwaProvider>
+              <ConfigProvider>
+                <SyncProvider>
+                  <SubscriptionProvider>
+                    <TipsProvider>
+                      {children}
+                      <Toaster />
+                      <PwaInstallPrompt />
+                    </TipsProvider>
+                  </SubscriptionProvider>
+                </SyncProvider>
+              </ConfigProvider>
+            </PwaProvider>
+          </I18nProvider>
         </ThemeProvider>
       </body>
     </html>

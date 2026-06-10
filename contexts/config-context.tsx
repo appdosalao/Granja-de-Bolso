@@ -30,6 +30,10 @@ export interface SystemConfig {
     provedor: "open-meteo" | "openweather"
     apiKey: string
   }
+  supabase?: {
+    url: string
+    anonKey: string
+  }
 }
 
 // Valores padrão

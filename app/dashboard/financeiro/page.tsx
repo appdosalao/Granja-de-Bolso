@@ -161,7 +161,7 @@ export default function FinanceiroPage() {
   function atualizarGraficoFluxoCaixa(receitas: number, despesas: number, lucro: number) {
     // In a real implementation, this would use Chart.js to render a chart
     // For this example, we'll just update the state
-    setChartInstance({ receitas, despesas, lucro })
+    // setChartInstance({ receitas, despesas, lucro })
   }
 
   const exportarRelatorioFinanceiro = () => {

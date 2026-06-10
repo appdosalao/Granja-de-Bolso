@@ -1,7 +1,7 @@
 {
   "version": "0.1.0",
-  "commitHash": "c96aae6872a80e72c11de8fffd0d094db51c5681",
-  "commitMessage": "feat: config sync tab, sql policies and supabase connection fix",
-  "timestamp": "2026-01-27T16:52:30.323Z",
+  "commitHash": "5331836987e2e9bf600c1a252bc40a754db64081",
+  "commitMessage": "fix: tratamento de erro de sincronizacao Supabase e scripts de diagnostico",
+  "timestamp": "2026-06-08T12:21:35.133Z",
   "environment": "development"
 }

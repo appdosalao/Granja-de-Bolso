@@ -1,13 +1,17 @@
 import { supabaseAdmin } from "./supabase-admin"
 
+function isMockAuthEnabled() {
+  if (process.env.NODE_ENV === "production") return false
+  return process.env.ALLOW_MOCK_AUTH === "true" || process.env.NODE_ENV === "test" || process.env.VITEST === "true"
+}
+
 export async function getUserFromRequest(req: Request) {
   const authHeader = req.headers.get("Authorization")
   if (!authHeader) return null
   
   const token = authHeader.replace("Bearer ", "")
 
-  // MOCK FOR DEVELOPMENT
-  if (token === "mock-access-token") {
+  if (token === "mock-access-token" && isMockAuthEnabled()) {
     return {
       id: "mock-user-id",
       email: "teste@exemplo.com",

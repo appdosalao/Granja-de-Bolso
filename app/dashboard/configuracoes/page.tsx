@@ -335,64 +335,22 @@ export default function ConfiguracoesPage() {
     }
   }
 
-  const gerarBackup = () => {
-    try {
-      // Coletar todos os dados do localStorage
-      const backup: Record<string, unknown> = {}
-
-      // Lista de chaves a serem incluídas no backup
-      const keysToBackup = [
-        "lotes",
-        "clientes",
-        "fornecedores",
-        "vendas",
-        "compras",
-        "estoque",
-        "manejoDia",
-        "aplicacoesSaude",
-        "mortalidade",
-        "formulacoes",
-        "ingredientes",
-        "estoqueIngredientes",
-        "estoqueRacoes",
-        "rankingIngredientes",
-        "historicoFormulacoes",
-        "pesosLotes",
-        "usuarios",
-        "configuracoes",
-      ]
-
-      keysToBackup.forEach((key) => {
-        const data = localStorage.getItem(key)
-        if (data) {
-          backup[key] = JSON.parse(data)
-        }
+  const gerarBackup = async () => {
+    if (!backupPassword) {
+      toast({ 
+        title: "Senha requerida", 
+        description: "Defina uma senha de criptografia no campo acima para gerar o backup", 
+        variant: "destructive" 
       })
-
-      // Adicionar metadados
-      backup.metadata = {
-        dataBackup: new Date().toISOString(),
-        versao: "1.0.0",
-        usuario: user?.nome,
-      }
-
-      // Converter para JSON
-      const backupJson = JSON.stringify(backup, null, 2)
-
-      // Criar link para download
-      const blob = new Blob([backupJson], { type: "application/json" })
-      const url = URL.createObjectURL(blob)
-      const a = document.createElement("a")
-      a.href = url
-      a.download = `granja-de-bolso-backup-${new Date().toISOString().split("T")[0]}.json`
-      document.body.appendChild(a)
-      a.click()
-      document.body.removeChild(a)
-      URL.revokeObjectURL(url)
-
+      return
+    }
+    
+    setIsBackupLoading(true)
+    try {
+      await BackupService.exportToFile(backupPassword)
       toast({
         title: "Backup gerado",
-        description: "O arquivo de backup foi baixado com sucesso!",
+        description: "O arquivo de backup criptografado foi baixado com sucesso!",
       })
     } catch (error) {
       console.error("Erro ao gerar backup:", error)
@@ -401,6 +359,8 @@ export default function ConfiguracoesPage() {
         description: "Ocorreu um erro ao gerar o backup!",
         variant: "destructive",
       })
+    } finally {
+      setIsBackupLoading(false)
     }
   }
 
@@ -419,8 +379,8 @@ export default function ConfiguracoesPage() {
     }
   }
 
-  const restaurarBackup = () => {
-    if (!backupData) {
+  const restaurarBackup = async () => {
+    if (!backupFile) {
       toast({
         title: "Erro",
         description: "Nenhum arquivo de backup selecionado!",
@@ -428,43 +388,33 @@ export default function ConfiguracoesPage() {
       })
       return
     }
-
-    try {
-      const data = JSON.parse(backupData)
-
-      // Verificar se o backup é válido
-      if (!data.metadata) {
-        throw new Error("Arquivo de backup inválido!")
-      }
-
-      // Confirmar restauração
-      if (!confirm("Atenção! Restaurar o backup substituirá todos os dados atuais. Deseja continuar?")) {
-        return
-      }
-
-      // Restaurar dados
-      Object.keys(data).forEach((key) => {
-        if (key !== "metadata") {
-          localStorage.setItem(key, JSON.stringify(data[key]))
-        }
+    if (!backupPassword) {
+      toast({ 
+        title: "Senha requerida", 
+        description: "Defina uma senha de criptografia no campo acima para restaurar o backup", 
+        variant: "destructive" 
       })
+      return
+    }
+    if (!confirm("Atenção! Restaurar o backup substituirá todos os dados atuais. Deseja continuar?")) {
+      return
+    }
 
+    setIsBackupLoading(true)
+    try {
+      await BackupService.importFromFile(backupFile, backupPassword)
       toast({
         title: "Backup restaurado",
         description: "Os dados foram restaurados com sucesso! A página será recarregada.",
       })
-
-      // Recarregar a página após 2 segundos
-      setTimeout(() => {
-        window.location.reload()
-      }, 2000)
     } catch (error) {
       console.error("Erro ao restaurar backup:", error)
       toast({
         title: "Erro",
-        description: "Ocorreu um erro ao restaurar o backup! Verifique se o arquivo é válido.",
+        description: "Ocorreu um erro ao restaurar o backup! Verifique a senha e o arquivo.",
         variant: "destructive",
       })
+      setIsBackupLoading(false)
     }
   }
 

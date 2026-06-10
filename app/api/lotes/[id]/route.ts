@@ -4,15 +4,15 @@ import { verifyResourceAccess, handleAccessError } from "@/lib/security"
 
 export async function PUT(
   request: NextRequest,
-  { params }: { params: { id: string } }
+  { params }: { params: Promise<{ id: string }> }
 ) {
   try {
-    const id = params.id
+    const { id } = await params
     
     // 1. Verificar Isolamento e Autorização
     const access = await verifyResourceAccess(request, "lotes", id)
     if (access.status !== "granted") {
-        // Retorna 401, 403 ou 404 conforme apropriado
+        // Retorna 401, 403 ou 404 conforme apropriado.
         return handleAccessError(access)
     }
     

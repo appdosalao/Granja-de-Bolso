@@ -84,6 +84,6 @@ export function handleAccessError(result: AccessResult) {
     case "error":
       return NextResponse.json({ error: result.message }, { status: 500 })
     default:
-      return null
+      return NextResponse.json({ error: "Internal server error" }, { status: 500 })
   }
 }

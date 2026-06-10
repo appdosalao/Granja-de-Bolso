@@ -14,6 +14,9 @@ export type TableName =
   | "compras" 
   | "vendas"
   | "clientes"
+  | "ingredientes"
+  | "formulacoes"
+  | "estoque_racoes"
 
 export interface SyncQueueItem {
   id: string
@@ -196,23 +199,74 @@ class SyncService {
 
     if (!session) throw new Error("No session (User not logged in)")
 
-    // Inject user_id if needed
-    const payload = { ...this.camelToSnake(data), user_id: session.user.id }
+    if (table === "formulacoes") {
+        // Handle formulacoes specially because of nested items
+        const { itens, ...formulacaoData } = data
+        const payload = { ...this.camelToSnake(formulacaoData), user_id: session.user.id, id: entityId }
 
-    if (action === "create") {
-       const { error } = await supabase.from(table).insert(payload)
-       if (error) throw error
-    } else if (action === "update") {
-       // Remove ID from payload if it's there, to avoid primary key update error if any
-       const { id, ...updateData } = payload
-       const { error } = await supabase.from(table).update(updateData).eq("id", entityId)
-       if (error) throw error
-    } else if (action === "upsert") {
-       const { error } = await supabase.from(table).upsert(payload)
-       if (error) throw error
-    } else if (action === "delete") {
-       const { error } = await supabase.from(table).delete().eq("id", entityId)
-       if (error) throw error
+        if (action === "create" || action === "upsert") {
+            // Upsert the formulacao itself
+            const { error: formulacaoError } = await supabase.from(table).upsert(payload)
+            if (formulacaoError) throw formulacaoError
+
+            // Now handle the items: delete old ones, insert new ones
+            await supabase.from("formulacao_itens").delete().eq("formulacao_id", entityId).eq("user_id", session.user.id)
+
+            if (itens && itens.length > 0) {
+                const itemPayloads = itens.map((item: any) => ({
+                    user_id: session.user.id,
+                    formulacao_id: entityId,
+                    ingrediente_id: item.ingredienteId,
+                    percentual: item.percentual
+                }))
+
+                const { error: itemsError } = await supabase.from("formulacao_itens").insert(itemPayloads)
+                if (itemsError) throw itemsError
+            }
+        } else if (action === "update") {
+            const { id, ...updateData } = payload
+            const { error: formulacaoError } = await supabase.from(table).update(updateData).eq("id", entityId)
+            if (formulacaoError) throw formulacaoError
+
+            if (itens) {
+                // Replace items
+                await supabase.from("formulacao_itens").delete().eq("formulacao_id", entityId).eq("user_id", session.user.id)
+
+                if (itens.length > 0) {
+                    const itemPayloads = itens.map((item: any) => ({
+                        user_id: session.user.id,
+                        formulacao_id: entityId,
+                        ingrediente_id: item.ingredienteId,
+                        percentual: item.percentual
+                    }))
+
+                    const { error: itemsError } = await supabase.from("formulacao_itens").insert(itemPayloads)
+                    if (itemsError) throw itemsError
+                }
+            }
+        } else if (action === "delete") {
+            const { error } = await supabase.from(table).delete().eq("id", entityId)
+            if (error) throw error
+        }
+    } else {
+        // Inject user_id if needed
+        const payload = { ...this.camelToSnake(data), user_id: session.user.id }
+
+        if (action === "create") {
+            const { error } = await supabase.from(table).insert(payload)
+            if (error) throw error
+        } else if (action === "update") {
+            // Remove ID from payload if it's there, to avoid primary key update error if any
+            const { id, ...updateData } = payload
+            const { error } = await supabase.from(table).update(updateData).eq("id", entityId)
+            if (error) throw error
+        } else if (action === "upsert") {
+            const { error } = await supabase.from(table).upsert(payload)
+            if (error) throw error
+        } else if (action === "delete") {
+            const { error } = await supabase.from(table).delete().eq("id", entityId)
+            if (error) throw error
+        }
     }
   }
 
@@ -239,6 +293,9 @@ class SyncService {
         await this.pullTable("compras", lastSyncDate)
         await this.pullTable("vendas", lastSyncDate)
         await this.pullTable("clientes", lastSyncDate)
+        await this.pullTable("ingredientes", lastSyncDate)
+        await this.pullTable("formulacoes", lastSyncDate)
+        await this.pullTable("estoque_racoes", lastSyncDate)
         // Manejo is special because of structure
         await this.pullManejo(lastSyncDate)
 
@@ -276,15 +333,32 @@ class SyncService {
       // lotes -> "lotes"
       // visitas -> ??? (Wait, DataService doesn't have getVisitas explicit in the snippet I saw, but let's assume standard)
       
-      // Let's implement specific handlers
+      // Let's implement specific handlers for all tables
       if (table === "lotes") {
           this.mergeLotes(data)
       } else if (table === "mortalidade") {
           this.mergeList("mortalidade", data)
       } else if (table === "clientes") {
-          this.mergeList("clientes", data) // Check DataService key
-      } 
-      // ... handle others
+          this.mergeList("clientes", data)
+      } else if (table === "fornecedores") {
+          this.mergeList("fornecedores", data)
+      } else if (table === "compras") {
+          this.mergeList("compras", data)
+      } else if (table === "vendas") {
+          this.mergeList("vendas", data)
+      } else if (table === "visitas_veterinarias") {
+          this.mergeList("visitasVeterinarias", data)
+      } else if (table === "aplicacoes_saude") {
+          this.mergeList("aplicacoesSaude", data)
+      } else if (table === "ingredientes") {
+          this.mergeList("ingredientes", data)
+      } else if (table === "formulacoes") {
+          // For formulacoes, data might include items, but mergeList is okay for now
+          // We'll handle items separately
+          this.mergeList("formulacoes", data)
+      } else if (table === "estoque_racoes") {
+          this.mergeList("estoqueRacoes", data)
+      }
   }
 
   private mergeLotes(remoteLotes: any[]) {
