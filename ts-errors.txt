@@ -1,0 +1,278 @@
+﻿.next/dev/types/app/api/aplicacoes-saude/route.ts(184,7): error TS2344: Type '{ __tag__: "POST"; __return_type__: Promise<NextResponse<{ success: boolean; }> | NextResponse<{ error: any; }> | null>; }' does not satisfy the constraint '{ __tag__: "POST"; __return_type__: void | Response | Promise<void | Response>; }'.
+  Types of property '__return_type__' are incompatible.
+    Type 'Promise<NextResponse<{ success: boolean; }> | NextResponse<{ error: any; }> | null>' is not assignable to type 'void | Response | Promise<void | Response>'.
+      Type 'Promise<NextResponse<{ success: boolean; }> | NextResponse<{ error: any; }> | null>' is not assignable to type 'Promise<void | Response>'.
+        Type 'NextResponse<{ success: boolean; }> | NextResponse<{ error: any; }> | null' is not assignable to type 'void | Response'.
+          Type 'null' is not assignable to type 'void | Response'.
+.next/dev/types/app/api/clientes/route.ts(184,7): error TS2344: Type '{ __tag__: "POST"; __return_type__: Promise<NextResponse<{ success: boolean; }> | NextResponse<{ error: any; }> | null>; }' does not satisfy the constraint '{ __tag__: "POST"; __return_type__: void | Response | Promise<void | Response>; }'.
+  Types of property '__return_type__' are incompatible.
+    Type 'Promise<NextResponse<{ success: boolean; }> | NextResponse<{ error: any; }> | null>' is not assignable to type 'void | Response | Promise<void | Response>'.
+      Type 'Promise<NextResponse<{ success: boolean; }> | NextResponse<{ error: any; }> | null>' is not assignable to type 'Promise<void | Response>'.
+        Type 'NextResponse<{ success: boolean; }> | NextResponse<{ error: any; }> | null' is not assignable to type 'void | Response'.
+          Type 'null' is not assignable to type 'void | Response'.
+.next/dev/types/app/api/fornecedores/route.ts(184,7): error TS2344: Type '{ __tag__: "POST"; __return_type__: Promise<NextResponse<{ success: boolean; }> | NextResponse<{ error: any; }> | null>; }' does not satisfy the constraint '{ __tag__: "POST"; __return_type__: void | Response | Promise<void | Response>; }'.
+  Types of property '__return_type__' are incompatible.
+    Type 'Promise<NextResponse<{ success: boolean; }> | NextResponse<{ error: any; }> | null>' is not assignable to type 'void | Response | Promise<void | Response>'.
+      Type 'Promise<NextResponse<{ success: boolean; }> | NextResponse<{ error: any; }> | null>' is not assignable to type 'Promise<void | Response>'.
+        Type 'NextResponse<{ success: boolean; }> | NextResponse<{ error: any; }> | null' is not assignable to type 'void | Response'.
+          Type 'null' is not assignable to type 'void | Response'.
+.next/dev/types/app/api/lotes/route.ts(184,7): error TS2344: Type '{ __tag__: "POST"; __return_type__: Promise<NextResponse<{ success: boolean; }> | NextResponse<{ error: any; }> | null>; }' does not satisfy the constraint '{ __tag__: "POST"; __return_type__: void | Response | Promise<void | Response>; }'.
+  Types of property '__return_type__' are incompatible.
+    Type 'Promise<NextResponse<{ success: boolean; }> | NextResponse<{ error: any; }> | null>' is not assignable to type 'void | Response | Promise<void | Response>'.
+      Type 'Promise<NextResponse<{ success: boolean; }> | NextResponse<{ error: any; }> | null>' is not assignable to type 'Promise<void | Response>'.
+        Type 'NextResponse<{ success: boolean; }> | NextResponse<{ error: any; }> | null' is not assignable to type 'void | Response'.
+          Type 'null' is not assignable to type 'void | Response'.
+.next/dev/types/app/api/mortalidade/route.ts(184,7): error TS2344: Type '{ __tag__: "POST"; __return_type__: Promise<NextResponse<{ success: boolean; }> | NextResponse<{ error: any; }> | null>; }' does not satisfy the constraint '{ __tag__: "POST"; __return_type__: void | Response | Promise<void | Response>; }'.
+  Types of property '__return_type__' are incompatible.
+    Type 'Promise<NextResponse<{ success: boolean; }> | NextResponse<{ error: any; }> | null>' is not assignable to type 'void | Response | Promise<void | Response>'.
+      Type 'Promise<NextResponse<{ success: boolean; }> | NextResponse<{ error: any; }> | null>' is not assignable to type 'Promise<void | Response>'.
+        Type 'NextResponse<{ success: boolean; }> | NextResponse<{ error: any; }> | null' is not assignable to type 'void | Response'.
+          Type 'null' is not assignable to type 'void | Response'.
+.next/dev/types/app/api/visitas-veterinarias/route.ts(184,7): error TS2344: Type '{ __tag__: "POST"; __return_type__: Promise<NextResponse<{ success: boolean; }> | NextResponse<{ error: any; }> | null>; }' does not satisfy the constraint '{ __tag__: "POST"; __return_type__: void | Response | Promise<void | Response>; }'.
+  Types of property '__return_type__' are incompatible.
+    Type 'Promise<NextResponse<{ success: boolean; }> | NextResponse<{ error: any; }> | null>' is not assignable to type 'void | Response | Promise<void | Response>'.
+      Type 'Promise<NextResponse<{ success: boolean; }> | NextResponse<{ error: any; }> | null>' is not assignable to type 'Promise<void | Response>'.
+        Type 'NextResponse<{ success: boolean; }> | NextResponse<{ error: any; }> | null' is not assignable to type 'void | Response'.
+          Type 'null' is not assignable to type 'void | Response'.
+.next/dev/types/validator.ts(243,31): error TS2344: Type 'typeof import("D:/TRABALHOS DE PROGRAMA\u00C7\u00C3O/SISTEMA GRANJA BOLSO 2/app/api/aplicacoes-saude/route")' does not satisfy the constraint 'RouteHandlerConfig<"/api/aplicacoes-saude">'.
+  The types returned by 'POST(...)' are incompatible between these types.
+    Type 'Promise<NextResponse<{ success: boolean; }> | NextResponse<{ error: any; }> | null>' is not assignable to type 'void | Response | Promise<void | Response>'.
+      Type 'Promise<NextResponse<{ success: boolean; }> | NextResponse<{ error: any; }> | null>' is not assignable to type 'Promise<void | Response>'.
+        Type 'NextResponse<{ success: boolean; }> | NextResponse<{ error: any; }> | null' is not assignable to type 'void | Response'.
+          Type 'null' is not assignable to type 'void | Response'.
+.next/dev/types/validator.ts(342,31): error TS2344: Type 'typeof import("D:/TRABALHOS DE PROGRAMA\u00C7\u00C3O/SISTEMA GRANJA BOLSO 2/app/api/clientes/route")' does not satisfy the constraint 'RouteHandlerConfig<"/api/clientes">'.
+  The types returned by 'POST(...)' are incompatible between these types.
+    Type 'Promise<NextResponse<{ success: boolean; }> | NextResponse<{ error: any; }> | null>' is not assignable to type 'void | Response | Promise<void | Response>'.
+      Type 'Promise<NextResponse<{ success: boolean; }> | NextResponse<{ error: any; }> | null>' is not assignable to type 'Promise<void | Response>'.
+        Type 'NextResponse<{ success: boolean; }> | NextResponse<{ error: any; }> | null' is not assignable to type 'void | Response'.
+          Type 'null' is not assignable to type 'void | Response'.
+.next/dev/types/validator.ts(351,31): error TS2344: Type 'typeof import("D:/TRABALHOS DE PROGRAMA\u00C7\u00C3O/SISTEMA GRANJA BOLSO 2/app/api/compras/route")' does not satisfy the constraint 'RouteHandlerConfig<"/api/compras">'.
+  The types returned by 'POST(...)' are incompatible between these types.
+    Type 'Promise<NextResponse<{ success: boolean; }> | NextResponse<{ error: any; }> | null>' is not assignable to type 'void | Response | Promise<void | Response>'.
+      Type 'Promise<NextResponse<{ success: boolean; }> | NextResponse<{ error: any; }> | null>' is not assignable to type 'Promise<void | Response>'.
+        Type 'NextResponse<{ success: boolean; }> | NextResponse<{ error: any; }> | null' is not assignable to type 'void | Response'.
+          Type 'null' is not assignable to type 'void | Response'.
+.next/dev/types/validator.ts(369,31): error TS2344: Type 'typeof import("D:/TRABALHOS DE PROGRAMA\u00C7\u00C3O/SISTEMA GRANJA BOLSO 2/app/api/formulacoes/[id]/route")' does not satisfy the constraint 'RouteHandlerConfig<"/api/formulacoes/[id]">'.
+  Types of property 'PUT' are incompatible.
+    Type '(request: NextRequest, { params }: { params: { id: string; }; }) => Promise<NextResponse<any>>' is not assignable to type '(request: NextRequest, context: { params: Promise<{ id: string; }>; }) => void | Response | Promise<void | Response>'.
+      Types of parameters '__1' and 'context' are incompatible.
+        Type '{ params: Promise<{ id: string; }>; }' is not assignable to type '{ params: { id: string; }; }'.
+          Types of property 'params' are incompatible.
+            Property 'id' is missing in type 'Promise<{ id: string; }>' but required in type '{ id: string; }'.
+.next/dev/types/validator.ts(387,31): error TS2344: Type 'typeof import("D:/TRABALHOS DE PROGRAMA\u00C7\u00C3O/SISTEMA GRANJA BOLSO 2/app/api/fornecedores/route")' does not satisfy the constraint 'RouteHandlerConfig<"/api/fornecedores">'.
+  The types returned by 'POST(...)' are incompatible between these types.
+    Type 'Promise<NextResponse<{ success: boolean; }> | NextResponse<{ error: any; }> | null>' is not assignable to type 'void | Response | Promise<void | Response>'.
+      Type 'Promise<NextResponse<{ success: boolean; }> | NextResponse<{ error: any; }> | null>' is not assignable to type 'Promise<void | Response>'.
+        Type 'NextResponse<{ success: boolean; }> | NextResponse<{ error: any; }> | null' is not assignable to type 'void | Response'.
+          Type 'null' is not assignable to type 'void | Response'.
+.next/dev/types/validator.ts(405,31): error TS2344: Type 'typeof import("D:/TRABALHOS DE PROGRAMA\u00C7\u00C3O/SISTEMA GRANJA BOLSO 2/app/api/lotes/[id]/route")' does not satisfy the constraint 'RouteHandlerConfig<"/api/lotes/[id]">'.
+  Types of property 'PUT' are incompatible.
+    Type '(request: NextRequest, { params }: { params: { id: string; }; }) => Promise<NextResponse<{ error: string; }> | NextResponse<{ success: boolean; }> | null>' is not assignable to type '(request: NextRequest, context: { params: Promise<{ id: string; }>; }) => void | Response | Promise<void | Response>'.
+      Types of parameters '__1' and 'context' are incompatible.
+        Type '{ params: Promise<{ id: string; }>; }' is not assignable to type '{ params: { id: string; }; }'.
+          Types of property 'params' are incompatible.
+            Property 'id' is missing in type 'Promise<{ id: string; }>' but required in type '{ id: string; }'.
+.next/dev/types/validator.ts(414,31): error TS2344: Type 'typeof import("D:/TRABALHOS DE PROGRAMA\u00C7\u00C3O/SISTEMA GRANJA BOLSO 2/app/api/lotes/route")' does not satisfy the constraint 'RouteHandlerConfig<"/api/lotes">'.
+  The types returned by 'POST(...)' are incompatible between these types.
+    Type 'Promise<NextResponse<{ success: boolean; }> | NextResponse<{ error: any; }> | null>' is not assignable to type 'void | Response | Promise<void | Response>'.
+      Type 'Promise<NextResponse<{ success: boolean; }> | NextResponse<{ error: any; }> | null>' is not assignable to type 'Promise<void | Response>'.
+        Type 'NextResponse<{ success: boolean; }> | NextResponse<{ error: any; }> | null' is not assignable to type 'void | Response'.
+          Type 'null' is not assignable to type 'void | Response'.
+.next/dev/types/validator.ts(468,31): error TS2344: Type 'typeof import("D:/TRABALHOS DE PROGRAMA\u00C7\u00C3O/SISTEMA GRANJA BOLSO 2/app/api/mortalidade/route")' does not satisfy the constraint 'RouteHandlerConfig<"/api/mortalidade">'.
+  The types returned by 'POST(...)' are incompatible between these types.
+    Type 'Promise<NextResponse<{ success: boolean; }> | NextResponse<{ error: any; }> | null>' is not assignable to type 'void | Response | Promise<void | Response>'.
+      Type 'Promise<NextResponse<{ success: boolean; }> | NextResponse<{ error: any; }> | null>' is not assignable to type 'Promise<void | Response>'.
+        Type 'NextResponse<{ success: boolean; }> | NextResponse<{ error: any; }> | null' is not assignable to type 'void | Response'.
+          Type 'null' is not assignable to type 'void | Response'.
+.next/dev/types/validator.ts(504,31): error TS2344: Type 'typeof import("D:/TRABALHOS DE PROGRAMA\u00C7\u00C3O/SISTEMA GRANJA BOLSO 2/app/api/vendas/route")' does not satisfy the constraint 'RouteHandlerConfig<"/api/vendas">'.
+  The types returned by 'POST(...)' are incompatible between these types.
+    Type 'Promise<NextResponse<{ success: boolean; }> | NextResponse<{ error: any; }> | null>' is not assignable to type 'void | Response | Promise<void | Response>'.
+      Type 'Promise<NextResponse<{ success: boolean; }> | NextResponse<{ error: any; }> | null>' is not assignable to type 'Promise<void | Response>'.
+        Type 'NextResponse<{ success: boolean; }> | NextResponse<{ error: any; }> | null' is not assignable to type 'void | Response'.
+          Type 'null' is not assignable to type 'void | Response'.
+.next/dev/types/validator.ts(513,31): error TS2344: Type 'typeof import("D:/TRABALHOS DE PROGRAMA\u00C7\u00C3O/SISTEMA GRANJA BOLSO 2/app/api/visitas-veterinarias/route")' does not satisfy the constraint 'RouteHandlerConfig<"/api/visitas-veterinarias">'.
+  The types returned by 'POST(...)' are incompatible between these types.
+    Type 'Promise<NextResponse<{ success: boolean; }> | NextResponse<{ error: any; }> | null>' is not assignable to type 'void | Response | Promise<void | Response>'.
+      Type 'Promise<NextResponse<{ success: boolean; }> | NextResponse<{ error: any; }> | null>' is not assignable to type 'Promise<void | Response>'.
+        Type 'NextResponse<{ success: boolean; }> | NextResponse<{ error: any; }> | null' is not assignable to type 'void | Response'.
+          Type 'null' is not assignable to type 'void | Response'.
+.next/types/app/api/aplicacoes-saude/route.ts(184,7): error TS2344: Type '{ __tag__: "POST"; __return_type__: Promise<NextResponse<{ success: boolean; }> | NextResponse<{ error: any; }> | null>; }' does not satisfy the constraint '{ __tag__: "POST"; __return_type__: void | Response | Promise<void | Response>; }'.
+  Types of property '__return_type__' are incompatible.
+    Type 'Promise<NextResponse<{ success: boolean; }> | NextResponse<{ error: any; }> | null>' is not assignable to type 'void | Response | Promise<void | Response>'.
+      Type 'Promise<NextResponse<{ success: boolean; }> | NextResponse<{ error: any; }> | null>' is not assignable to type 'Promise<void | Response>'.
+        Type 'NextResponse<{ success: boolean; }> | NextResponse<{ error: any; }> | null' is not assignable to type 'void | Response'.
+          Type 'null' is not assignable to type 'void | Response'.
+.next/types/app/api/clientes/route.ts(184,7): error TS2344: Type '{ __tag__: "POST"; __return_type__: Promise<NextResponse<{ success: boolean; }> | NextResponse<{ error: any; }> | null>; }' does not satisfy the constraint '{ __tag__: "POST"; __return_type__: void | Response | Promise<void | Response>; }'.
+  Types of property '__return_type__' are incompatible.
+    Type 'Promise<NextResponse<{ success: boolean; }> | NextResponse<{ error: any; }> | null>' is not assignable to type 'void | Response | Promise<void | Response>'.
+      Type 'Promise<NextResponse<{ success: boolean; }> | NextResponse<{ error: any; }> | null>' is not assignable to type 'Promise<void | Response>'.
+        Type 'NextResponse<{ success: boolean; }> | NextResponse<{ error: any; }> | null' is not assignable to type 'void | Response'.
+          Type 'null' is not assignable to type 'void | Response'.
+.next/types/app/api/compras/route.ts(184,7): error TS2344: Type '{ __tag__: "POST"; __return_type__: Promise<NextResponse<{ success: boolean; }> | NextResponse<{ error: any; }> | null>; }' does not satisfy the constraint '{ __tag__: "POST"; __return_type__: void | Response | Promise<void | Response>; }'.
+  Types of property '__return_type__' are incompatible.
+    Type 'Promise<NextResponse<{ success: boolean; }> | NextResponse<{ error: any; }> | null>' is not assignable to type 'void | Response | Promise<void | Response>'.
+      Type 'Promise<NextResponse<{ success: boolean; }> | NextResponse<{ error: any; }> | null>' is not assignable to type 'Promise<void | Response>'.
+        Type 'NextResponse<{ success: boolean; }> | NextResponse<{ error: any; }> | null' is not assignable to type 'void | Response'.
+          Type 'null' is not assignable to type 'void | Response'.
+.next/types/app/api/formulacoes/[id]/route.ts(208,7): error TS2344: Type '{ __tag__: "PUT"; __param_position__: "second"; __param_type__: { params: { id: string; }; }; }' does not satisfy the constraint 'ParamCheck<RouteContext>'.
+  The types of '__param_type__.params' are incompatible between these types.
+    Type '{ id: string; }' is missing the following properties from type 'Promise<any>': then, catch, finally, [Symbol.toStringTag]
+.next/types/app/api/formulacoes/[id]/route.ts(247,7): error TS2344: Type '{ __tag__: "DELETE"; __param_position__: "second"; __param_type__: { params: { id: string; }; }; }' does not satisfy the constraint 'ParamCheck<RouteContext>'.
+  The types of '__param_type__.params' are incompatible between these types.
+    Type '{ id: string; }' is missing the following properties from type 'Promise<any>': then, catch, finally, [Symbol.toStringTag]
+.next/types/app/api/fornecedores/route.ts(184,7): error TS2344: Type '{ __tag__: "POST"; __return_type__: Promise<NextResponse<{ success: boolean; }> | NextResponse<{ error: any; }> | null>; }' does not satisfy the constraint '{ __tag__: "POST"; __return_type__: void | Response | Promise<void | Response>; }'.
+  Types of property '__return_type__' are incompatible.
+    Type 'Promise<NextResponse<{ success: boolean; }> | NextResponse<{ error: any; }> | null>' is not assignable to type 'void | Response | Promise<void | Response>'.
+      Type 'Promise<NextResponse<{ success: boolean; }> | NextResponse<{ error: any; }> | null>' is not assignable to type 'Promise<void | Response>'.
+        Type 'NextResponse<{ success: boolean; }> | NextResponse<{ error: any; }> | null' is not assignable to type 'void | Response'.
+          Type 'null' is not assignable to type 'void | Response'.
+.next/types/app/api/lotes/[id]/route.ts(208,7): error TS2344: Type '{ __tag__: "PUT"; __param_position__: "second"; __param_type__: { params: { id: string; }; }; }' does not satisfy the constraint 'ParamCheck<RouteContext>'.
+  The types of '__param_type__.params' are incompatible between these types.
+    Type '{ id: string; }' is missing the following properties from type 'Promise<any>': then, catch, finally, [Symbol.toStringTag]
+.next/types/app/api/lotes/[id]/route.ts(223,7): error TS2344: Type '{ __tag__: "PUT"; __return_type__: Promise<NextResponse<{ error: string; }> | NextResponse<{ success: boolean; }> | null>; }' does not satisfy the constraint '{ __tag__: "PUT"; __return_type__: void | Response | Promise<void | Response>; }'.
+  Types of property '__return_type__' are incompatible.
+    Type 'Promise<NextResponse<{ error: string; }> | NextResponse<{ success: boolean; }> | null>' is not assignable to type 'void | Response | Promise<void | Response>'.
+      Type 'Promise<NextResponse<{ error: string; }> | NextResponse<{ success: boolean; }> | null>' is not assignable to type 'Promise<void | Response>'.
+        Type 'NextResponse<{ error: string; }> | NextResponse<{ success: boolean; }> | null' is not assignable to type 'void | Response'.
+          Type 'null' is not assignable to type 'void | Response'.
+.next/types/app/api/lotes/route.ts(184,7): error TS2344: Type '{ __tag__: "POST"; __return_type__: Promise<NextResponse<{ success: boolean; }> | NextResponse<{ error: any; }> | null>; }' does not satisfy the constraint '{ __tag__: "POST"; __return_type__: void | Response | Promise<void | Response>; }'.
+  Types of property '__return_type__' are incompatible.
+    Type 'Promise<NextResponse<{ success: boolean; }> | NextResponse<{ error: any; }> | null>' is not assignable to type 'void | Response | Promise<void | Response>'.
+      Type 'Promise<NextResponse<{ success: boolean; }> | NextResponse<{ error: any; }> | null>' is not assignable to type 'Promise<void | Response>'.
+        Type 'NextResponse<{ success: boolean; }> | NextResponse<{ error: any; }> | null' is not assignable to type 'void | Response'.
+          Type 'null' is not assignable to type 'void | Response'.
+.next/types/app/api/mortalidade/route.ts(184,7): error TS2344: Type '{ __tag__: "POST"; __return_type__: Promise<NextResponse<{ success: boolean; }> | NextResponse<{ error: any; }> | null>; }' does not satisfy the constraint '{ __tag__: "POST"; __return_type__: void | Response | Promise<void | Response>; }'.
+  Types of property '__return_type__' are incompatible.
+    Type 'Promise<NextResponse<{ success: boolean; }> | NextResponse<{ error: any; }> | null>' is not assignable to type 'void | Response | Promise<void | Response>'.
+      Type 'Promise<NextResponse<{ success: boolean; }> | NextResponse<{ error: any; }> | null>' is not assignable to type 'Promise<void | Response>'.
+        Type 'NextResponse<{ success: boolean; }> | NextResponse<{ error: any; }> | null' is not assignable to type 'void | Response'.
+          Type 'null' is not assignable to type 'void | Response'.
+.next/types/app/api/vendas/route.ts(184,7): error TS2344: Type '{ __tag__: "POST"; __return_type__: Promise<NextResponse<{ success: boolean; }> | NextResponse<{ error: any; }> | null>; }' does not satisfy the constraint '{ __tag__: "POST"; __return_type__: void | Response | Promise<void | Response>; }'.
+  Types of property '__return_type__' are incompatible.
+    Type 'Promise<NextResponse<{ success: boolean; }> | NextResponse<{ error: any; }> | null>' is not assignable to type 'void | Response | Promise<void | Response>'.
+      Type 'Promise<NextResponse<{ success: boolean; }> | NextResponse<{ error: any; }> | null>' is not assignable to type 'Promise<void | Response>'.
+        Type 'NextResponse<{ success: boolean; }> | NextResponse<{ error: any; }> | null' is not assignable to type 'void | Response'.
+          Type 'null' is not assignable to type 'void | Response'.
+.next/types/app/api/visitas-veterinarias/route.ts(184,7): error TS2344: Type '{ __tag__: "POST"; __return_type__: Promise<NextResponse<{ success: boolean; }> | NextResponse<{ error: any; }> | null>; }' does not satisfy the constraint '{ __tag__: "POST"; __return_type__: void | Response | Promise<void | Response>; }'.
+  Types of property '__return_type__' are incompatible.
+    Type 'Promise<NextResponse<{ success: boolean; }> | NextResponse<{ error: any; }> | null>' is not assignable to type 'void | Response | Promise<void | Response>'.
+      Type 'Promise<NextResponse<{ success: boolean; }> | NextResponse<{ error: any; }> | null>' is not assignable to type 'Promise<void | Response>'.
+        Type 'NextResponse<{ success: boolean; }> | NextResponse<{ error: any; }> | null' is not assignable to type 'void | Response'.
+          Type 'null' is not assignable to type 'void | Response'.
+.next/types/validator.ts(243,31): error TS2344: Type 'typeof import("D:/TRABALHOS DE PROGRAMA\u00C7\u00C3O/SISTEMA GRANJA BOLSO 2/app/api/aplicacoes-saude/route")' does not satisfy the constraint 'RouteHandlerConfig<"/api/aplicacoes-saude">'.
+  The types returned by 'POST(...)' are incompatible between these types.
+    Type 'Promise<NextResponse<{ success: boolean; }> | NextResponse<{ error: any; }> | null>' is not assignable to type 'void | Response | Promise<void | Response>'.
+      Type 'Promise<NextResponse<{ success: boolean; }> | NextResponse<{ error: any; }> | null>' is not assignable to type 'Promise<void | Response>'.
+        Type 'NextResponse<{ success: boolean; }> | NextResponse<{ error: any; }> | null' is not assignable to type 'void | Response'.
+          Type 'null' is not assignable to type 'void | Response'.
+.next/types/validator.ts(342,31): error TS2344: Type 'typeof import("D:/TRABALHOS DE PROGRAMA\u00C7\u00C3O/SISTEMA GRANJA BOLSO 2/app/api/clientes/route")' does not satisfy the constraint 'RouteHandlerConfig<"/api/clientes">'.
+  The types returned by 'POST(...)' are incompatible between these types.
+    Type 'Promise<NextResponse<{ success: boolean; }> | NextResponse<{ error: any; }> | null>' is not assignable to type 'void | Response | Promise<void | Response>'.
+      Type 'Promise<NextResponse<{ success: boolean; }> | NextResponse<{ error: any; }> | null>' is not assignable to type 'Promise<void | Response>'.
+        Type 'NextResponse<{ success: boolean; }> | NextResponse<{ error: any; }> | null' is not assignable to type 'void | Response'.
+          Type 'null' is not assignable to type 'void | Response'.
+.next/types/validator.ts(351,31): error TS2344: Type 'typeof import("D:/TRABALHOS DE PROGRAMA\u00C7\u00C3O/SISTEMA GRANJA BOLSO 2/app/api/compras/route")' does not satisfy the constraint 'RouteHandlerConfig<"/api/compras">'.
+  The types returned by 'POST(...)' are incompatible between these types.
+    Type 'Promise<NextResponse<{ success: boolean; }> | NextResponse<{ error: any; }> | null>' is not assignable to type 'void | Response | Promise<void | Response>'.
+      Type 'Promise<NextResponse<{ success: boolean; }> | NextResponse<{ error: any; }> | null>' is not assignable to type 'Promise<void | Response>'.
+        Type 'NextResponse<{ success: boolean; }> | NextResponse<{ error: any; }> | null' is not assignable to type 'void | Response'.
+          Type 'null' is not assignable to type 'void | Response'.
+.next/types/validator.ts(369,31): error TS2344: Type 'typeof import("D:/TRABALHOS DE PROGRAMA\u00C7\u00C3O/SISTEMA GRANJA BOLSO 2/app/api/formulacoes/[id]/route")' does not satisfy the constraint 'RouteHandlerConfig<"/api/formulacoes/[id]">'.
+  Types of property 'PUT' are incompatible.
+    Type '(request: NextRequest, { params }: { params: { id: string; }; }) => Promise<NextResponse<any>>' is not assignable to type '(request: NextRequest, context: { params: Promise<{ id: string; }>; }) => void | Response | Promise<void | Response>'.
+      Types of parameters '__1' and 'context' are incompatible.
+        Type '{ params: Promise<{ id: string; }>; }' is not assignable to type '{ params: { id: string; }; }'.
+          Types of property 'params' are incompatible.
+            Property 'id' is missing in type 'Promise<{ id: string; }>' but required in type '{ id: string; }'.
+.next/types/validator.ts(387,31): error TS2344: Type 'typeof import("D:/TRABALHOS DE PROGRAMA\u00C7\u00C3O/SISTEMA GRANJA BOLSO 2/app/api/fornecedores/route")' does not satisfy the constraint 'RouteHandlerConfig<"/api/fornecedores">'.
+  The types returned by 'POST(...)' are incompatible between these types.
+    Type 'Promise<NextResponse<{ success: boolean; }> | NextResponse<{ error: any; }> | null>' is not assignable to type 'void | Response | Promise<void | Response>'.
+      Type 'Promise<NextResponse<{ success: boolean; }> | NextResponse<{ error: any; }> | null>' is not assignable to type 'Promise<void | Response>'.
+        Type 'NextResponse<{ success: boolean; }> | NextResponse<{ error: any; }> | null' is not assignable to type 'void | Response'.
+          Type 'null' is not assignable to type 'void | Response'.
+.next/types/validator.ts(405,31): error TS2344: Type 'typeof import("D:/TRABALHOS DE PROGRAMA\u00C7\u00C3O/SISTEMA GRANJA BOLSO 2/app/api/lotes/[id]/route")' does not satisfy the constraint 'RouteHandlerConfig<"/api/lotes/[id]">'.
+  Types of property 'PUT' are incompatible.
+    Type '(request: NextRequest, { params }: { params: { id: string; }; }) => Promise<NextResponse<{ error: string; }> | NextResponse<{ success: boolean; }> | null>' is not assignable to type '(request: NextRequest, context: { params: Promise<{ id: string; }>; }) => void | Response | Promise<void | Response>'.
+      Types of parameters '__1' and 'context' are incompatible.
+        Type '{ params: Promise<{ id: string; }>; }' is not assignable to type '{ params: { id: string; }; }'.
+          Types of property 'params' are incompatible.
+            Property 'id' is missing in type 'Promise<{ id: string; }>' but required in type '{ id: string; }'.
+.next/types/validator.ts(414,31): error TS2344: Type 'typeof import("D:/TRABALHOS DE PROGRAMA\u00C7\u00C3O/SISTEMA GRANJA BOLSO 2/app/api/lotes/route")' does not satisfy the constraint 'RouteHandlerConfig<"/api/lotes">'.
+  The types returned by 'POST(...)' are incompatible between these types.
+    Type 'Promise<NextResponse<{ success: boolean; }> | NextResponse<{ error: any; }> | null>' is not assignable to type 'void | Response | Promise<void | Response>'.
+      Type 'Promise<NextResponse<{ success: boolean; }> | NextResponse<{ error: any; }> | null>' is not assignable to type 'Promise<void | Response>'.
+        Type 'NextResponse<{ success: boolean; }> | NextResponse<{ error: any; }> | null' is not assignable to type 'void | Response'.
+          Type 'null' is not assignable to type 'void | Response'.
+.next/types/validator.ts(468,31): error TS2344: Type 'typeof import("D:/TRABALHOS DE PROGRAMA\u00C7\u00C3O/SISTEMA GRANJA BOLSO 2/app/api/mortalidade/route")' does not satisfy the constraint 'RouteHandlerConfig<"/api/mortalidade">'.
+  The types returned by 'POST(...)' are incompatible between these types.
+    Type 'Promise<NextResponse<{ success: boolean; }> | NextResponse<{ error: any; }> | null>' is not assignable to type 'void | Response | Promise<void | Response>'.
+      Type 'Promise<NextResponse<{ success: boolean; }> | NextResponse<{ error: any; }> | null>' is not assignable to type 'Promise<void | Response>'.
+        Type 'NextResponse<{ success: boolean; }> | NextResponse<{ error: any; }> | null' is not assignable to type 'void | Response'.
+          Type 'null' is not assignable to type 'void | Response'.
+.next/types/validator.ts(504,31): error TS2344: Type 'typeof import("D:/TRABALHOS DE PROGRAMA\u00C7\u00C3O/SISTEMA GRANJA BOLSO 2/app/api/vendas/route")' does not satisfy the constraint 'RouteHandlerConfig<"/api/vendas">'.
+  The types returned by 'POST(...)' are incompatible between these types.
+    Type 'Promise<NextResponse<{ success: boolean; }> | NextResponse<{ error: any; }> | null>' is not assignable to type 'void | Response | Promise<void | Response>'.
+      Type 'Promise<NextResponse<{ success: boolean; }> | NextResponse<{ error: any; }> | null>' is not assignable to type 'Promise<void | Response>'.
+        Type 'NextResponse<{ success: boolean; }> | NextResponse<{ error: any; }> | null' is not assignable to type 'void | Response'.
+          Type 'null' is not assignable to type 'void | Response'.
+.next/types/validator.ts(513,31): error TS2344: Type 'typeof import("D:/TRABALHOS DE PROGRAMA\u00C7\u00C3O/SISTEMA GRANJA BOLSO 2/app/api/visitas-veterinarias/route")' does not satisfy the constraint 'RouteHandlerConfig<"/api/visitas-veterinarias">'.
+  The types returned by 'POST(...)' are incompatible between these types.
+    Type 'Promise<NextResponse<{ success: boolean; }> | NextResponse<{ error: any; }> | null>' is not assignable to type 'void | Response | Promise<void | Response>'.
+      Type 'Promise<NextResponse<{ success: boolean; }> | NextResponse<{ error: any; }> | null>' is not assignable to type 'Promise<void | Response>'.
+        Type 'NextResponse<{ success: boolean; }> | NextResponse<{ error: any; }> | null' is not assignable to type 'void | Response'.
+          Type 'null' is not assignable to type 'void | Response'.
+__tests__/installability.test.ts(5,1): error TS2582: Cannot find name 'describe'. Do you need to install type definitions for a test runner? Try `npm i --save-dev @types/jest` or `npm i --save-dev @types/mocha`.
+__tests__/installability.test.ts(9,3): error TS2582: Cannot find name 'test'. Do you need to install type definitions for a test runner? Try `npm i --save-dev @types/jest` or `npm i --save-dev @types/mocha`.
+__tests__/installability.test.ts(10,5): error TS2304: Cannot find name 'expect'.
+__tests__/installability.test.ts(12,5): error TS2304: Cannot find name 'expect'.
+__tests__/installability.test.ts(15,3): error TS2582: Cannot find name 'test'. Do you need to install type definitions for a test runner? Try `npm i --save-dev @types/jest` or `npm i --save-dev @types/mocha`.
+__tests__/installability.test.ts(18,5): error TS2304: Cannot find name 'expect'.
+__tests__/installability.test.ts(19,5): error TS2304: Cannot find name 'expect'.
+__tests__/installability.test.ts(20,5): error TS2304: Cannot find name 'expect'.
+__tests__/installability.test.ts(21,5): error TS2304: Cannot find name 'expect'.
+__tests__/installability.test.ts(22,5): error TS2304: Cannot find name 'expect'.
+__tests__/installability.test.ts(23,5): error TS2304: Cannot find name 'expect'.
+__tests__/installability.test.ts(26,3): error TS2582: Cannot find name 'test'. Do you need to install type definitions for a test runner? Try `npm i --save-dev @types/jest` or `npm i --save-dev @types/mocha`.
+__tests__/installability.test.ts(31,7): error TS2304: Cannot find name 'expect'.
+__tests__/installability.test.ts(35,3): error TS2582: Cannot find name 'test'. Do you need to install type definitions for a test runner? Try `npm i --save-dev @types/jest` or `npm i --save-dev @types/mocha`.
+__tests__/installability.test.ts(38,5): error TS2304: Cannot find name 'expect'.
+__tests__/mercadopago-flow.test.ts(66,39): error TS2345: Argument of type '{}' is not assignable to parameter of type 'PaymentCreateData'.
+  Property 'body' is missing in type '{}' but required in type 'PaymentCreateData'.
+__tests__/mercadopago-flow.test.ts(90,44): error TS2345: Argument of type '{ body: { items: { title: string; unit_price: number; quantity: number; }[]; back_urls: { success: string; failure: string; pending: string; }; }; }' is not assignable to parameter of type 'PreferenceCreateData'.
+  The types of 'body.items' are incompatible between these types.
+    Type '{ title: string; unit_price: number; quantity: number; }[]' is not assignable to type 'Items[]'.
+      Property 'id' is missing in type '{ title: string; unit_price: number; quantity: number; }' but required in type 'Items'.
+__tests__/supabase-integration.test.ts(25,9): error TS7034: Variable 'adminClient' implicitly has type 'any' in some locations where its type cannot be determined.
+__tests__/supabase-integration.test.ts(26,9): error TS7034: Variable 'anonClient' implicitly has type 'any' in some locations where its type cannot be determined.
+__tests__/supabase-integration.test.ts(50,33): error TS7005: Variable 'adminClient' implicitly has an 'any' type.
+__tests__/supabase-integration.test.ts(55,39): error TS7005: Variable 'adminClient' implicitly has an 'any' type.
+__tests__/supabase-integration.test.ts(74,39): error TS7005: Variable 'anonClient' implicitly has an 'any' type.
+__tests__/supabase-integration.test.ts(92,13): error TS7005: Variable 'adminClient' implicitly has an 'any' type.
+app/dashboard/clientes/page.tsx(259,7): error TS2322: Type '"A" | "B" | "C" | "D"' is not assignable to type '"A"'.
+  Type '"B"' is not assignable to type '"A"'.
+app/dashboard/clientes/page.tsx(260,7): error TS2322: Type '"ativo" | "inativo"' is not assignable to type '"ativo"'.
+  Type '"inativo"' is not assignable to type '"ativo"'.
+app/dashboard/financeiro/page.tsx(72,33): error TS2339: Property 'loteId' does not exist on type 'Compra'.
+app/dashboard/financeiro/page.tsx(108,51): error TS2339: Property 'loteId' does not exist on type 'Compra'.
+app/dashboard/financeiro/page.tsx(113,57): error TS2339: Property 'loteId' does not exist on type 'Compra'.
+app/dashboard/financeiro/page.tsx(139,41): error TS2339: Property 'loteId' does not exist on type 'Compra'.
+app/dashboard/financeiro/page.tsx(164,5): error TS2304: Cannot find name 'setChartInstance'.
+app/dashboard/relatorios/page.tsx(18,38): error TS2304: Cannot find name 'Lote'.
+services/backup-service.ts(60,9): error TS2769: No overload matches this call.
+  Overload 1 of 2, '(algorithm: AlgorithmIdentifier | EcdhKeyDeriveParams | HkdfParams | Pbkdf2Params, baseKey: CryptoKey, derivedKeyType: AlgorithmIdentifier | ... 3 more ... | AesDerivedKeyParams, extractable: boolean, keyUsages: Iterable<...>): Promise<...>', gave the following error.
+    Type 'Uint8Array<ArrayBufferLike>' is not assignable to type 'BufferSource'.
+      Type 'Uint8Array<ArrayBufferLike>' is not assignable to type 'ArrayBufferView<ArrayBuffer>'.
+        Types of property 'buffer' are incompatible.
+          Type 'ArrayBufferLike' is not assignable to type 'ArrayBuffer'.
+            Type 'SharedArrayBuffer' is missing the following properties from type 'ArrayBuffer': resizable, resize, detached, transfer, transferToFixedLength
+  Overload 2 of 2, '(algorithm: AlgorithmIdentifier | EcdhKeyDeriveParams | HkdfParams | Pbkdf2Params, baseKey: CryptoKey, derivedKeyType: AlgorithmIdentifier | ... 3 more ... | AesDerivedKeyParams, extractable: boolean, keyUsages: KeyUsage[]): Promise<...>', gave the following error.
+    Type 'Uint8Array<ArrayBufferLike>' is not assignable to type 'BufferSource'.
+      Type 'Uint8Array<ArrayBufferLike>' is not assignable to type 'ArrayBufferView<ArrayBuffer>'.
+        Types of property 'buffer' are incompatible.
+          Type 'ArrayBufferLike' is not assignable to type 'ArrayBuffer'.
+            Type 'SharedArrayBuffer' is missing the following properties from type 'ArrayBuffer': resizable, resize, detached, transfer, transferToFixedLength
+services/backup-service.ts(87,33): error TS2345: Argument of type 'Uint8Array<ArrayBuffer>' is not assignable to parameter of type 'ArrayBuffer'.
+  Type 'Uint8Array<ArrayBuffer>' is missing the following properties from type 'ArrayBuffer': maxByteLength, resizable, resize, detached, and 2 more.
+services/backup-service.ts(88,31): error TS2345: Argument of type 'Uint8Array<ArrayBuffer>' is not assignable to parameter of type 'ArrayBuffer'.
+  Type 'Uint8Array<ArrayBuffer>' is missing the following properties from type 'ArrayBuffer': maxByteLength, resizable, resize, detached, and 2 more.
+services/config-service.ts(30,3): error TS2353: Object literal may only specify known properties, and 'supabase' does not exist in type 'SystemConfig'.
